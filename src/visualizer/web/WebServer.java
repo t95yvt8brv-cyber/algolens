@@ -38,7 +38,7 @@ public class WebServer {
         server.createContext("/api/run", WebServer::run);
         server.createContext("/", WebServer::page);
         server.start();
-        System.out.println("Algorithm Visualizer running at http://localhost:" + port);
+        System.out.println("AlgoLens running at http://localhost:" + port);
     }
 
     /** GET /api/algorithms : names, complexities and whether a target is needed. */

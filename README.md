@@ -1,4 +1,6 @@
-# Algorithm Visualizer (Java)
+# AlgoLens
+
+**Watch algorithms think.** A step-by-step visualizer for sorting and searching algorithms, written in Java.
 
 Animates 12 sorting and 5 searching algorithms step by step, with live counts of comparisons and writes,
 and highlights the line of pseudocode being run. **Race mode** runs two algorithms side by side on the same array.

@@ -60,7 +60,7 @@ public class VisualizerFrame extends JFrame {
     private String inputError;             // message for values the user typed wrongly, or null
 
     public VisualizerFrame() {
-        super("Algorithm Visualizer");
+        super("AlgoLens");
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         timer = new Timer(delay(), e -> tick());
         buildLayout();
