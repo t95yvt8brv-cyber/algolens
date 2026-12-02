@@ -9,6 +9,8 @@ No libraries are needed (Swing and the HTTP server ship with the JDK). Needs Jav
 
 ## Build and run
 
+Run every command from this folder (`algolens`). First compile:
+
 Linux / macOS:
 ```
 javac -d out $(find src test -name "*.java")
@@ -17,7 +19,7 @@ Windows (PowerShell):
 ```
 javac -d out (Get-ChildItem -Recurse -Filter *.java src,test).FullName
 ```
-Then, from this folder:
+Then run one of:
 ```
 java -cp out visualizer.Main             # desktop window
 java -cp out visualizer.web.WebServer    # browser version at http://localhost:8080
@@ -41,15 +43,17 @@ java -cp out visualizer.Benchmark        # comparison counts for every sort
 | Fast sorts | Shell Sort (Knuth gaps) | O(n log n) / ~O(n^1.25) / O(n^1.5) | O(1) | no |
 | | Merge Sort | O(n log n) all cases | O(n) | yes |
 | | Heap Sort | O(n log n) all cases | O(1) | no |
-| | Quick Sort: last, median-of-3 or random pivot | O(n log n) / O(n log n) / O(n²) | O(log n) | no |
-| Non-comparison sorts | Counting Sort | O(n + k) | O(n + k) | yes |
-| | Radix Sort (LSD, base 10) | O(d(n + b)) | O(n + b) | yes |
-| Searches | Linear Search (any order) | O(1) / O(n) / O(n) | O(1) | |
-| | Binary Search | O(1) / O(log n) / O(log n) | O(1) | |
-| | Jump Search | O(1) / O(√n) / O(√n) | O(1) | |
-| | Interpolation Search | O(1) / O(log log n) / O(n) | O(1) | |
-| | Exponential Search | O(1) / O(log i) / O(log n) | O(1) | |
+| | Quick Sort: last, median-of-3 or random pivot | O(n log n) / O(n log n) / O(n²) | O(log n) average, O(n) worst | no |
+| Non-comparison sorts | Counting Sort | O(n + k) all cases | O(n + k) | yes |
+| | Radix Sort (LSD, base 10) | O(d(n + b)) all cases | O(n + b) | yes |
+| Searches | Linear Search (any order) | O(1) / O(n) / O(n) | O(1) | – |
+| | Binary Search | O(1) / O(log n) / O(log n) | O(1) | – |
+| | Jump Search | O(1) / O(√n) / O(√n) | O(1) | – |
+| | Interpolation Search | O(1) / O(log log n) / O(n) | O(1) | – |
+| | Exponential Search | O(1) / O(log i) / O(log n) | O(1) | – |
 
+k = largest value + 1, d = number of digits in the largest value, b = base (10), i = position of the target.
+Stability does not apply to searches.
 All searches except Linear Search run on a sorted copy of the array.
 
 ## Controls (desktop window)
@@ -73,7 +77,7 @@ bottom announces the winner with its step, comparison and write counts.
 The browser version has the same features, and its URL can preselect a race, for example
 `http://localhost:8080/?algo=Bubble%20Sort&vs=Merge%20Sort&kind=REVERSED&size=40`, or with your own numbers `...&values=5,3,8,1`.
 
-Colours: yellow = being compared, red = swap or write, purple = pivot, middle or heap parent,
+Colours: blue = not involved yet, yellow = being compared, red = swap or write, purple = pivot, middle or heap parent,
 light blue = active range, green = sorted or found.
 
 ## Project layout
@@ -115,6 +119,7 @@ AlgorithmFactory (Factory + registry)     Step, Role, ArrayModel (model)
 Player ----notifies----> PlaybackListener (interface, Observer pattern)
                            '- AlgorithmView (bars + counters + PseudocodePanel)
 VisualizerFrame: 1 Player + 1 AlgorithmView, or 2 of each in race mode, one shared clock
+Race: reads both Players and announces the winner
 WebServer: same Algorithm classes, sends steps + pseudocode as JSON to web/index.html
 ```
 

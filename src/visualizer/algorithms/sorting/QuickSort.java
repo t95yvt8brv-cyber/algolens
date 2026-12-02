@@ -13,7 +13,7 @@ public class QuickSort extends SortingAlgorithm {
     private final List<String> code;
 
     public QuickSort(PivotStrategy pivots) {
-        super("Quick Sort (" + pivots.label() + ")", "O(n log n)", "O(n log n)", "O(n^2)", "O(log n)", false);
+        super("Quick Sort (" + pivots.label() + ")", "O(n log n)", "O(n log n)", "O(n^2)", "O(log n) avg, O(n) worst", false);
         this.pivots = pivots;
         this.code = List.of(
                 "quickSort(lo, hi):",                               // 1
